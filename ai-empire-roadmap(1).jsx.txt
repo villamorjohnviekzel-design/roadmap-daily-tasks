@@ -1,0 +1,1206 @@
+import { useState } from "react";
+
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const STAGES = [
+  {
+    id: 1,
+    title: "Foundation",
+    subtitle: "Learn & Build Your Portfolio",
+    duration: "Month 0–3",
+    color: "#6366f1",
+    accent: "#a5b4fc",
+    bg: "#6366f110",
+    border: "#6366f130",
+    goal: "Acquire core SMM knowledge, master beginner AI tools, and build a mock portfolio without needing initial clients.",
+    position: "Beginner SMM + AI Learner",
+    income: "₱0 – invest in skill",
+    weeks: [
+      {
+        week: 1,
+        title: "Platform Mastery Week",
+        focus: "Understand social media platforms deeply before touching AI",
+        days: [
+          {
+            day: 1,
+            title: "Facebook Algorithm Deep Dive",
+            tasks: [
+              "Watch 2 YouTube videos on Facebook organic reach algorithm 2024",
+              "Create a free Meta Business Suite account",
+              "Study 5 successful Filipino food/service brand pages — note what they post",
+              "Write down 3 observations about their posting frequency",
+            ],
+            win: "You understand why some posts reach 1,000 people and others reach 50",
+            tools: ["Meta Business Suite (free)", "YouTube"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 2,
+            title: "Instagram & TikTok Study",
+            tasks: [
+              "Study Instagram Reels algorithm — watch 1 tutorial on how Reels get pushed",
+              "Create a TikTok account if you don't have one — study FYP logic",
+              "Identify 3 food/small biz accounts on each platform doing well",
+              "Screenshot 5 hooks (first 3 seconds) that stopped your scroll — save them",
+            ],
+            win: "You can explain why short-form video gets more reach than static posts",
+            tools: ["TikTok", "Instagram", "Notes app"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 3,
+            title: "Content Types Breakdown",
+            tasks: [
+              "Learn the difference: Reel vs Story vs Carousel vs Static post",
+              "Find 1 example of each content type that performed well",
+              "Write a simple guide for yourself: when to use each type",
+              "Post 1 personal test Reel on your own page — just to feel the process",
+            ],
+            win: "You know which content type to recommend for which goal",
+            tools: ["Instagram", "Canva (free)", "Notes app"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 4,
+            title: "Analytics Basics",
+            tasks: [
+              "Learn: reach vs impressions vs engagement rate — what each means",
+              "Study a Meta Insights walkthrough on YouTube",
+              "Create a simple Excel/Google Sheets tracker: Date, Post Type, Reach, Likes, Comments",
+              "Apply it to Tako Crave page or any page you manage",
+            ],
+            win: "You can read basic analytics and explain them to a client",
+            tools: ["Meta Business Suite", "Google Sheets (free)"],
+            timeNeeded: "2–3 hours",
+          },
+          {
+            day: 5,
+            title: "Hashtag & Caption Research",
+            tasks: [
+              "Research hashtag strategy: broad vs niche vs branded hashtags",
+              "Build a hashtag library: 30 hashtags for food niche, 30 for small business",
+              "Study caption hooks — collect 10 opening lines that made you stop scrolling",
+              "Practice writing 5 captions for Tako Crave using different hook styles",
+            ],
+            win: "You have a ready hashtag library and can write captions with strong hooks",
+            tools: ["Instagram search", "ChatGPT (free)", "Google Sheets"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 6,
+            title: "Canva AI Mastery",
+            tasks: [
+              "Complete Canva's free design course (canva.com/learn)",
+              "Create your first branded template: profile photo frame, post template, story template",
+              "Practice AI image generation inside Canva",
+              "Create 3 test graphics for Tako Crave using Canva",
+            ],
+            win: "You can design professional social media graphics in under 10 minutes",
+            tools: ["Canva (free)", "Canva AI features"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 7,
+            title: "Week 1 Review & Documentation",
+            tasks: [
+              "Write a 1-page summary: what you learned this week",
+              "Update your personal brand page with your first 'Learning Journey' post",
+              "Organize all notes, hashtag lists, and templates into one Google Drive folder",
+              "Set goals for Week 2 in writing",
+            ],
+            win: "Week 1 is documented and organized — your first portfolio asset",
+            tools: ["Google Drive", "Facebook/Instagram (your personal page)"],
+            timeNeeded: "2 hours",
+          },
+        ],
+      },
+      {
+        week: 2,
+        title: "AI Tools Mastery Week",
+        focus: "Get hands-on with every AI tool you'll use daily as an SMM",
+        days: [
+          {
+            day: 8,
+            title: "ChatGPT Prompt Engineering",
+            tasks: [
+              "Create free ChatGPT account if you don't have one",
+              "Learn 5 core prompt formulas: Role + Task + Context + Format",
+              "Generate 10 caption variations for Tako Crave using different prompts",
+              "Find the prompt style that produces the best Gen Z captions",
+            ],
+            win: "You can generate 30 days of captions in under 1 hour using AI",
+            tools: ["ChatGPT (free)", "Claude (free)"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 9,
+            title: "CapCut Video Editing",
+            tasks: [
+              "Download CapCut on phone and desktop",
+              "Complete 1 YouTube CapCut beginner tutorial",
+              "Edit 1 short Reel using real Tako Crave footage or stock video",
+              "Learn: auto-captions, trending audio, transitions, speed ramp",
+            ],
+            win: "You can edit a publishable 30-second Reel in under 30 minutes",
+            tools: ["CapCut (free)", "YouTube tutorials"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 10,
+            title: "AI Image Enhancement Tools",
+            tasks: [
+              "Test 3 AI photo enhancement tools: Remini, Adobe Firefly, Canva AI",
+              "Take 1 raw food photo and enhance it with each tool — compare results",
+              "Practice background replacement on a product photo",
+              "Document which tool gives the best result for food photos",
+            ],
+            win: "You can transform a basic phone photo into a premium product shot",
+            tools: ["Remini (free tier)", "Adobe Firefly (free)", "Canva AI"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 11,
+            title: "Meta Business Suite Scheduling",
+            tasks: [
+              "Connect a Facebook and Instagram page to Meta Business Suite",
+              "Schedule 5 test posts at different times using the scheduler",
+              "Learn peak hour theory — when Filipino audiences are most active",
+              "Set up a 1-week content schedule for Tako Crave in the planner",
+            ],
+            win: "You can schedule 1 full week of content in under 1 hour",
+            tools: ["Meta Business Suite (free)"],
+            timeNeeded: "2–3 hours",
+          },
+          {
+            day: 12,
+            title: "Google Gemini + Copy.ai Exploration",
+            tasks: [
+              "Create free accounts on Google Gemini and Copy.ai",
+              "Test each for: caption writing, content ideas, hashtag generation",
+              "Compare outputs with ChatGPT — note which tool is best for what",
+              "Build your personal 'AI Tool Stack' document: tool + best use case",
+            ],
+            win: "You have a clear AI tool stack document you can show clients",
+            tools: ["Google Gemini (free)", "Copy.ai (free tier)", "ChatGPT"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 13,
+            title: "Content Batch Creation Practice",
+            tasks: [
+              "Use AI + Canva to create 7 days of content for Tako Crave in one session",
+              "Write all 7 captions using ChatGPT with your best prompts",
+              "Design all 7 graphics in Canva using your templates",
+              "Schedule all 7 posts in Meta Business Suite",
+            ],
+            win: "You batch-created and scheduled 1 full week of content in one day",
+            tools: ["ChatGPT", "Canva", "Meta Business Suite"],
+            timeNeeded: "5–6 hours",
+          },
+          {
+            day: 14,
+            title: "AI Tools Week Review",
+            tasks: [
+              "Write a post on your personal page: 'AI tools I used this week and what each does'",
+              "Update your AI Tool Stack document with final notes",
+              "Record a 1-minute screen recording of your workflow — save as portfolio asset",
+              "List 3 AI tools you want to go deeper on next week",
+            ],
+            win: "You have a documented AI workflow that proves your skills to future clients",
+            tools: ["All tools used this week", "Loom (free for recording)"],
+            timeNeeded: "2–3 hours",
+          },
+        ],
+      },
+      {
+        week: 3,
+        title: "Mock Portfolio Week",
+        focus: "Build 2 complete mock client campaigns to use as portfolio proof",
+        days: [
+          {
+            day: 15,
+            title: "Choose Your Mock Clients",
+            tasks: [
+              "Pick 2 local businesses to build mock campaigns for (e.g., a bakery + a clothing shop)",
+              "Research each business: their audience, competitors, current social media",
+              "Write a 1-page 'Client Brief' for each — pretend they hired you",
+              "Define goals: followers, engagement, awareness, or sales",
+            ],
+            win: "You have 2 defined mock clients with clear briefs and goals",
+            tools: ["Google", "Facebook", "Google Docs"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 16,
+            title: "Mock Client 1 — Strategy",
+            tasks: [
+              "Write content strategy for Mock Client 1: target audience, platforms, content pillars",
+              "Create a 30-day content calendar for them using ChatGPT",
+              "Define 3 content types they should post and why",
+              "Write a sample proposal document — 1 page",
+            ],
+            win: "Complete strategy document ready for portfolio",
+            tools: ["ChatGPT", "Google Docs", "Canva"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 17,
+            title: "Mock Client 1 — Content Creation",
+            tasks: [
+              "Create 10 pieces of content for Mock Client 1 using AI tools",
+              "5 graphics in Canva + 5 captions written with ChatGPT",
+              "Edit 1 sample Reel or short video for them in CapCut",
+              "Organize everything in a Google Drive folder labeled 'Mock Client 1 Portfolio'",
+            ],
+            win: "10-piece content package ready to show as proof of work",
+            tools: ["Canva", "ChatGPT", "CapCut", "Google Drive"],
+            timeNeeded: "5–6 hours",
+          },
+          {
+            day: 18,
+            title: "Mock Client 2 — Strategy + Content",
+            tasks: [
+              "Repeat the process for Mock Client 2 — different niche",
+              "Create content strategy document",
+              "Create 10 pieces of content",
+              "Make sure Mock Client 2 looks visually different from Mock Client 1",
+            ],
+            win: "Two distinct mock portfolios showing range across niches",
+            tools: ["Canva", "ChatGPT", "CapCut", "Google Drive"],
+            timeNeeded: "5–6 hours",
+          },
+          {
+            day: 19,
+            title: "Tako Crave Case Study",
+            tasks: [
+              "Document Tako Crave as your real case study — it IS your first portfolio piece",
+              "Write: Problem, Strategy, AI Tools Used, Content Created, Results So Far",
+              "Take before/after screenshots of content quality improvement",
+              "Create a 1-page PDF case study using Canva",
+            ],
+            win: "Real case study document ready for client outreach",
+            tools: ["Canva", "Google Drive", "Meta Insights screenshots"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 20,
+            title: "Personal Brand Page Setup",
+            tasks: [
+              "Set up or optimize your personal Facebook/Instagram as your SMM brand page",
+              "Write your bio: 'AI-powered Social Media Manager | Helping small businesses grow'",
+              "Post your first 'Meet the SMM' introduction post",
+              "Share 1 piece from your mock portfolio as a sample of your work",
+            ],
+            win: "Your personal brand page is live and showing real work",
+            tools: ["Facebook", "Instagram", "Canva"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 21,
+            title: "Stage 1 Final Review",
+            tasks: [
+              "Audit everything: Do you have 2 mock portfolios + 1 real case study?",
+              "Check your personal page — does it look like a professional SMM?",
+              "List 5 small businesses near you that could be potential clients",
+              "Write your first service package on paper: what you offer and at what price",
+            ],
+            win: "Stage 1 complete — you have proof of skill and are ready to approach clients",
+            tools: ["All tools", "Google Docs"],
+            timeNeeded: "2–3 hours",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Practitioner",
+    subtitle: "Get Paying Clients & Deliver Results",
+    duration: "Month 3–6",
+    color: "#0ea5e9",
+    accent: "#7dd3fc",
+    bg: "#0ea5e910",
+    border: "#0ea5e930",
+    goal: "Land your first 2–3 paying clients, deliver AI-enhanced results, set up your personal website, and begin building a real income.",
+    position: "Freelance SMM Specialist",
+    income: "₱5,000 – ₱15,000/mo",
+    weeks: [
+      {
+        week: 4,
+        title: "Client Outreach Week",
+        focus: "Approach real businesses with your portfolio and land your first paid client",
+        days: [
+          {
+            day: 22,
+            title: "Build Your Outreach List",
+            tasks: [
+              "List 20 local small businesses on Facebook that have weak social media presence",
+              "For each: note their current follower count, last post date, engagement rate",
+              "Prioritize top 5 — businesses that clearly need help and can likely afford ₱1,500–₱3,000/mo",
+              "Find their contact info: Messenger, email, or phone number",
+            ],
+            win: "You have a targeted outreach list of 20 businesses ranked by priority",
+            tools: ["Facebook", "Google Maps", "Google Sheets"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 23,
+            title: "Write Your Pitch Message",
+            tasks: [
+              "Write 3 versions of your pitch message — test different approaches",
+              "Version A: Lead with a problem you noticed on their page",
+              "Version B: Lead with a result you got for Tako Crave",
+              "Version C: Lead with a free value offer (free content audit)",
+              "Have someone you trust read all 3 — get feedback",
+            ],
+            win: "3 tested pitch messages ready to send",
+            tools: ["ChatGPT (refine your pitch)", "Google Docs"],
+            timeNeeded: "2–3 hours",
+          },
+          {
+            day: 24,
+            title: "Send First 10 Outreach Messages",
+            tasks: [
+              "Send Version A to 3 businesses, Version B to 3, Version C to 4",
+              "Keep a tracking sheet: business name, message sent, date, response",
+              "Follow up on any messages from yesterday that haven't replied",
+              "Post 1 piece of content on your personal brand page today",
+            ],
+            win: "10 outreach messages sent and tracked",
+            tools: ["Facebook Messenger", "Google Sheets tracker"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 25,
+            title: "Discovery Call Preparation",
+            tasks: [
+              "Write your Discovery Call script — 5 questions to ask a potential client",
+              "Questions: What's your current social media goal? Who is your target customer? What's your budget? Have you tried SMM before? What does success look like to you?",
+              "Practice answering: 'What do you charge?' and 'What results can you guarantee?'",
+              "Set up a free Calendly link for booking calls",
+            ],
+            win: "You're fully prepared for your first real client conversation",
+            tools: ["Calendly (free)", "Google Docs", "ChatGPT"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 26,
+            title: "Build Your Service Package",
+            tasks: [
+              "Finalize 3 service tiers: Starter (₱1,500), Growth (₱3,000), Premium (₱5,000)",
+              "Write exactly what each tier includes — be specific",
+              "Create a simple 1-page PDF service menu using Canva",
+              "Price it so that even the Starter pays you for your time at ₱150–200/hr",
+            ],
+            win: "Professional service menu PDF ready to send to prospects",
+            tools: ["Canva", "Google Docs"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 27,
+            title: "Follow Up + More Outreach",
+            tasks: [
+              "Follow up with businesses from Day 24 that haven't responded",
+              "Send 10 more outreach messages to new businesses",
+              "Post 1 educational tip on your personal brand page: 'Why consistent posting matters'",
+              "Check responses and reply to any interested businesses within 1 hour",
+            ],
+            win: "20 total outreach messages sent, follow-up system active",
+            tools: ["Facebook Messenger", "Google Sheets"],
+            timeNeeded: "2–3 hours",
+          },
+          {
+            day: 28,
+            title: "Outreach Week Review",
+            tasks: [
+              "Count responses: how many replied? How many are interested?",
+              "Book any discovery calls using Calendly",
+              "Refine your pitch message based on which version got the most responses",
+              "Update your personal page with a post: 'What I've been working on this week'",
+            ],
+            win: "At least 1 discovery call booked with a real potential client",
+            tools: ["All outreach tools", "Calendly"],
+            timeNeeded: "2 hours",
+          },
+        ],
+      },
+      {
+        week: 5,
+        title: "First Client + Website Week",
+        focus: "Close your first client AND launch your personal website",
+        days: [
+          {
+            day: 29,
+            title: "Conduct Discovery Call",
+            tasks: [
+              "Run your first discovery call using your script from Day 25",
+              "Listen more than you talk — understand their real problem first",
+              "Take notes: goals, budget, timeline, current pain points",
+              "End with: 'I'll send you a proposal by tomorrow'",
+            ],
+            win: "You've had your first real client conversation and know their needs",
+            tools: ["Zoom/Google Meet (free)", "Notes app"],
+            timeNeeded: "1–2 hours",
+          },
+          {
+            day: 30,
+            title: "Send Your First Proposal",
+            tasks: [
+              "Write a 1-page proposal customized to what you learned on the call",
+              "Include: Problem Statement, Proposed Solution, Package + Price, Timeline",
+              "Use ChatGPT to help refine the language",
+              "Send it via email with a follow-up deadline: 'I'd love to hear from you by Friday'",
+            ],
+            win: "Professional proposal sent — you're in the closing stage",
+            tools: ["Canva (proposal design)", "ChatGPT", "Gmail"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 31,
+            title: "Website Setup — Day 1",
+            tasks: [
+              "Create a free account on Carrd.co or Systeme.io",
+              "Choose a clean minimal template",
+              "Write your homepage headline: 'AI-Powered Social Media Management for Small Businesses'",
+              "Add your About section: who you are, your tools, your approach",
+            ],
+            win: "Website skeleton is live — even if incomplete, it exists",
+            tools: ["Carrd.co (free) or Systeme.io (free)", "Canva for images"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 32,
+            title: "Website Setup — Day 2",
+            tasks: [
+              "Add Services page with your 3 packages and prices",
+              "Add Portfolio section — embed Tako Crave case study + mock clients",
+              "Add Contact section with a simple form or Messenger link",
+              "Publish the site — send the link to 3 people for feedback",
+            ],
+            win: "Your website is live and shareable",
+            tools: ["Carrd.co / Systeme.io", "Canva"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 33,
+            title: "Close First Client",
+            tasks: [
+              "Follow up on your proposal — send a polite message: 'Just checking in!'",
+              "If they have questions, answer them confidently",
+              "When they say yes: send a simple contract (use a free template from Google Docs)",
+              "Collect first payment via GCash, Maya, or bank transfer",
+            ],
+            win: "FIRST PAID CLIENT — this is your Phase 2 unlock moment",
+            tools: ["Google Docs (contract template)", "GCash/Maya"],
+            timeNeeded: "1–2 hours",
+          },
+          {
+            day: 34,
+            title: "Client Onboarding",
+            tasks: [
+              "Send client an onboarding form: brand colors, logo, target audience, tone of voice",
+              "Set up a shared Google Drive folder: Client Assets, Content Calendar, Reports",
+              "Build their first 30-day content calendar using the Tako Crave template as reference",
+              "Schedule a weekly check-in call: every Monday or Friday, 15 minutes",
+            ],
+            win: "Client is onboarded professionally — they feel like they hired a real agency",
+            tools: ["Google Forms (onboarding)", "Google Drive", "Meta Business Suite"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 35,
+            title: "Week 5 Review + Website Post",
+            tasks: [
+              "Share your website link on your personal page: 'JV Digital is officially online 🚀'",
+              "Write a short post: your first week as a paid SMM",
+              "Check Tako Crave analytics — document any growth for your case study",
+              "Book at least 2 more discovery calls from your outreach list",
+            ],
+            win: "Website is public, first client is active, pipeline has 2 more leads",
+            tools: ["All current tools"],
+            timeNeeded: "2–3 hours",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Authority",
+    subtitle: "Scale Clients + Launch Digital Products",
+    duration: "Month 6–12",
+    color: "#10b981",
+    accent: "#6ee7b7",
+    bg: "#10b98110",
+    border: "#10b98130",
+    goal: "Scale to 5+ clients, launch your first digital product, grow your personal brand to 1,000+ followers, and build passive income.",
+    position: "SMM Agency Owner + Product Creator",
+    income: "₱15,000 – ₱40,000/mo",
+    weeks: [
+      {
+        week: 6,
+        title: "Meta Ads + Automation Week",
+        focus: "Add paid ads and automation to your service offering — charge more",
+        days: [
+          {
+            day: 36,
+            title: "Facebook Ads Manager Basics",
+            tasks: [
+              "Create a Facebook Ads Manager account",
+              "Complete Meta's free Blueprint course: 'Facebook Ads Fundamentals'",
+              "Learn the 3 campaign objectives: Awareness, Consideration, Conversion",
+              "Study 3 successful Filipino food brand ad examples — screenshot them",
+            ],
+            win: "You understand ad structure and can explain it to a client",
+            tools: ["Meta Ads Manager (free to learn)", "Meta Blueprint"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 37,
+            title: "Run Your First Test Ad",
+            tasks: [
+              "Run a ₱100–200 test boosted post for Tako Crave or your first client",
+              "Target: Women 18–35 within 5–10km of the business location",
+              "Objective: Engagement or Reach",
+              "Document: reach, cost per engagement, audience response",
+            ],
+            win: "You've run a real paid ad and have real data to analyze",
+            tools: ["Meta Ads Manager", "Client's ad budget or your own test budget"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 38,
+            title: "ManyChat Setup",
+            tasks: [
+              "Create a free ManyChat account — connect to a Facebook page",
+              "Build a basic DM auto-reply: when someone comments a keyword, they get a DM",
+              "Set up a welcome message for new page followers",
+              "Test it yourself — comment on your own post and see the auto-reply trigger",
+            ],
+            win: "Your first automation is live — DMs are being sent without you touching anything",
+            tools: ["ManyChat (free tier)"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 39,
+            title: "Zapier Basics",
+            tasks: [
+              "Create free Zapier account",
+              "Build 1 simple Zap: when a new Facebook comment happens → send yourself a Slack/email notification",
+              "Explore: what tasks in your SMM workflow are repetitive? List 5.",
+              "Research: can Zapier automate any of those 5 tasks?",
+            ],
+            win: "You understand how automation connects apps — this is your AAA foundation",
+            tools: ["Zapier (free tier)", "Slack or Gmail"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 40,
+            title: "Monthly Analytics Report Template",
+            tasks: [
+              "Build a professional monthly report template in Google Slides or Canva",
+              "Include: Follower Growth, Reach, Engagement Rate, Top Posts, Next Month Plan",
+              "Populate it with real data from your first client's first month",
+              "Send it to your client — this is what makes clients renew every month",
+            ],
+            win: "Professional monthly report delivered — client sees real value",
+            tools: ["Google Slides or Canva", "Meta Business Suite Insights"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 41,
+            title: "Upgrade Your Service Packages",
+            tasks: [
+              "Add 'Basic Meta Ads Management' to your Growth and Premium packages",
+              "Add 'ManyChat Auto-Reply Setup' as an add-on service: ₱2,000 one-time",
+              "Update your website service page with new offerings",
+              "Message your current clients: 'I've added new services — here's what changed'",
+            ],
+            win: "Service menu upgraded — you can now charge more per client",
+            tools: ["Carrd.co / your website", "Canva"],
+            timeNeeded: "2–3 hours",
+          },
+          {
+            day: 42,
+            title: "Week 6 Review",
+            tasks: [
+              "How many clients do you have now? Set a goal: 3 clients by end of Month 6",
+              "Post on your personal page: 'I just learned Meta Ads — here's what I found out'",
+              "Send 10 new outreach messages — lead with your new ads capability",
+              "Document your automation setup as a portfolio item",
+            ],
+            win: "New skills documented, pipeline growing, personal brand posting consistently",
+            tools: ["All current tools"],
+            timeNeeded: "3 hours",
+          },
+        ],
+      },
+      {
+        week: 7,
+        title: "Digital Product Creation Week",
+        focus: "Build your first digital product — passive income that works while you sleep",
+        days: [
+          {
+            day: 43,
+            title: "Choose Your First Digital Product",
+            tasks: [
+              "Decide: Canva Template Pack OR AI Prompt Pack OR Content Calendar Template",
+              "Research: search Gumroad for similar products — note what's selling and at what price",
+              "Write your product outline: what's included, who it's for, what problem it solves",
+              "Set your price: ₱299–₱799 for a template pack is realistic to start",
+            ],
+            win: "Product concept defined with clear outline and price point",
+            tools: ["Gumroad (research)", "Google Docs"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 44,
+            title: "Build the Product",
+            tasks: [
+              "Create the product: design 20–30 Canva templates OR write 50 AI prompts",
+              "Make sure everything is polished — this represents your brand quality",
+              "Export as PDF or Canva share link",
+              "Create a product cover image using Canva — this is your storefront",
+            ],
+            win: "Your first digital product is built and ready to sell",
+            tools: ["Canva", "ChatGPT (if prompt pack)"],
+            timeNeeded: "5–6 hours",
+          },
+          {
+            day: 45,
+            title: "Set Up Your Gumroad Store",
+            tasks: [
+              "Create free Gumroad account at gumroad.com",
+              "Upload your product — add cover image, description, price",
+              "Connect GCash or PayPal for receiving payments",
+              "Test purchase it yourself to make sure the delivery works",
+            ],
+            win: "Product is live and purchasable — your first online store",
+            tools: ["Gumroad (free)", "GCash/PayPal"],
+            timeNeeded: "2–3 hours",
+          },
+          {
+            day: 46,
+            title: "Launch the Product on Social Media",
+            tasks: [
+              "Post about the product launch on your personal brand page",
+              "Write the launch caption: problem it solves, who it's for, price, link",
+              "Share in 3 Filipino small business Facebook groups (with permission)",
+              "Message 5 people directly who might benefit: 'I made something you might find useful'",
+            ],
+            win: "Product is launched and promoted — first sale is possible today",
+            tools: ["Facebook", "Instagram", "Gumroad link"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 47,
+            title: "Add Product to Your Website",
+            tasks: [
+              "Add a 'Digital Products' or 'Resources' section to your website",
+              "Embed or link to your Gumroad product",
+              "Write a short description: who should buy this and why",
+              "Add a testimonial placeholder — when your first buyer reviews it, add it here",
+            ],
+            win: "Website is now a sales channel for passive income",
+            tools: ["Your website (Carrd/Systeme)", "Gumroad"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 48,
+            title: "SEO Basics for Your Website",
+            tasks: [
+              "Learn: what is SEO and why it matters for a service business",
+              "Add meta title and description to your website: include 'Social Media Manager Philippines'",
+              "Write your first blog post: '5 AI Tools Every Small Business in the Philippines Should Use'",
+              "Publish it on your website and share on Facebook",
+            ],
+            win: "Website is now being indexed by Google — long-term free traffic starting",
+            tools: ["Your website", "ChatGPT (blog writing)", "Google Search Console (free)"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 49,
+            title: "Week 7 Review",
+            tasks: [
+              "Check Gumroad: any sales? If not, send 5 more targeted messages",
+              "Post a week recap on your personal page",
+              "Goal check: do you have 3+ clients? If not, send 15 more outreach messages today",
+              "Plan next week: focus on scaling clients or deepening automation skills",
+            ],
+            win: "Digital product live, website has SEO content, client pipeline active",
+            tools: ["All current tools"],
+            timeNeeded: "2 hours",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Empire",
+    subtitle: "Systemize, Hire & Build Multiple Income Streams",
+    duration: "Month 12+",
+    color: "#f59e0b",
+    accent: "#fcd34d",
+    bg: "#f59e0b10",
+    border: "#f59e0b30",
+    goal: "Build a self-running system with VAs, multiple income streams, a community, and your name as the go-to AI automation brand in your market.",
+    position: "AI-Powered Agency Owner + Empire Builder",
+    income: "₱50,000 – ₱100,000+/mo",
+    weeks: [
+      {
+        week: 8,
+        title: "Systems & Delegation Week",
+        focus: "Document everything so your business can run without you doing every task",
+        days: [
+          {
+            day: 50,
+            title: "Document Your Content Creation SOP",
+            tasks: [
+              "Write a step-by-step SOP: exactly how you create content for a client from start to finish",
+              "Include: tools used, time per step, quality standards, file naming system",
+              "Format it so a stranger could follow it without asking you a question",
+              "Save it in Google Drive: JV Digital SOPs > Content Creation",
+            ],
+            win: "First SOP complete — your process is now teachable and delegatable",
+            tools: ["Google Docs", "Loom (record a walkthrough video)"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 51,
+            title: "Document Your Client Onboarding SOP",
+            tasks: [
+              "Write SOP for onboarding a new client: from first yes to first post live",
+              "Include: onboarding form, folder setup, content calendar creation, first call agenda",
+              "Create a checklist version of this SOP — 1 checkbox per step",
+              "Test it: would your future VA be able to onboard a client using only this document?",
+            ],
+            win: "Client onboarding is now a system, not just something you do from memory",
+            tools: ["Google Docs", "Google Forms"],
+            timeNeeded: "3–4 hours",
+          },
+          {
+            day: 52,
+            title: "Find Your First VA",
+            tasks: [
+              "Post a job on OnlineJobs.ph or Facebook groups: 'Part-time Content VA needed'",
+              "Write a clear job description: tasks, hours needed per week, pay rate (₱200–₱300/day to start)",
+              "List the tools they must know: Canva, CapCut, Meta Business Suite",
+              "Review 5 applications and shortlist 2 for a test task",
+            ],
+            win: "VA hiring process started — you're thinking like an agency owner",
+            tools: ["OnlineJobs.ph", "Facebook Groups"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 53,
+            title: "Give VA a Test Task",
+            tasks: [
+              "Send your 2 shortlisted VAs the same test task: create 5 Canva posts for a sample client",
+              "Give them your SOP and templates — see if they can follow it",
+              "Evaluate: quality, speed, communication, attention to detail",
+              "Choose 1 VA to hire for a trial week",
+            ],
+            win: "You've identified your first team member based on actual output",
+            tools: ["Google Drive (shared folder for test)", "Canva"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 54,
+            title: "Advanced AI Automation — n8n Intro",
+            tasks: [
+              "Create a free n8n account at n8n.io",
+              "Watch 1 beginner n8n tutorial on YouTube",
+              "Build 1 simple workflow: when a client fills your onboarding form → create a Google Drive folder automatically",
+              "Document this as an automation service you can sell",
+            ],
+            win: "First n8n automation built — you've entered advanced AI automation territory",
+            tools: ["n8n (free self-hosted or cloud trial)", "Google Drive"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 55,
+            title: "High-Ticket Service Creation",
+            tasks: [
+              "Design a high-ticket one-time offer: 'Full Social Media Automation Setup' — ₱15,000–₱25,000",
+              "Write what's included: ManyChat setup, content scheduling automation, reporting automation, Zapier workflows",
+              "Add this to your website as a 'Done-For-You Setup' package",
+              "Send a message to your 2 best current clients about this upgrade option",
+            ],
+            win: "High-ticket offer created — one yes = more than a month of retainer income",
+            tools: ["Your website", "Canva (package design)", "ChatGPT"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 56,
+            title: "Empire Week 1 Review",
+            tasks: [
+              "Count your income streams: retainer clients + digital products + potential high-ticket",
+              "VA trial week complete? Evaluate and decide to continue or find another",
+              "Post on personal page: 'Building a team — here's what I've learned about delegation'",
+              "Set ₱50,000/month as your written target — put it somewhere you see daily",
+            ],
+            win: "Delegation started, high-ticket offer live, empire income streams mapped",
+            tools: ["All current tools"],
+            timeNeeded: "2 hours",
+          },
+        ],
+      },
+      {
+        week: 9,
+        title: "Community & Influence Week",
+        focus: "Build an audience that trusts you — this becomes your most powerful sales channel",
+        days: [
+          {
+            day: 57,
+            title: "Launch Your Facebook Community Group",
+            tasks: [
+              "Create a Facebook Group: 'AI Tools for Filipino Small Business Owners' or similar",
+              "Write the group description, rules, and welcome post",
+              "Invite your first 50 members: existing clients, friends in business, people from groups you're in",
+              "Post your first value piece: '3 free AI tools that will save you 5 hours a week'",
+            ],
+            win: "Your community exists — this is your long-term free marketing engine",
+            tools: ["Facebook Groups"],
+            timeNeeded: "3 hours",
+          },
+          {
+            day: 58,
+            title: "Personal Brand Content System",
+            tasks: [
+              "Set a personal brand posting schedule: 3x per week on your own page",
+              "Content mix: 1 educational tip, 1 behind-the-scenes, 1 result/case study",
+              "Use ChatGPT to batch-write 2 weeks of personal brand captions",
+              "Schedule them using Meta Business Suite",
+            ],
+            win: "Personal brand content is batched and scheduled — consistent presence without daily effort",
+            tools: ["ChatGPT", "Meta Business Suite", "Canva"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 59,
+            title: "Email List Setup",
+            tasks: [
+              "Create a free MailerLite or Mailchimp account",
+              "Build a simple lead magnet: 'Free 30-Day Content Calendar Template for Small Businesses'",
+              "Create a signup landing page on your website",
+              "Post about the free resource on Facebook — direct people to sign up",
+            ],
+            win: "Email list started — you own this audience (unlike social media followers)",
+            tools: ["MailerLite (free)", "Your website", "Canva (lead magnet design)"],
+            timeNeeded: "4 hours",
+          },
+          {
+            day: 60,
+            title: "First Live Session or Webinar",
+            tasks: [
+              "Go Live on Facebook for the first time: topic — '3 AI Tools Every Small Business Owner Should Know'",
+              "Keep it to 15–20 minutes: genuine, no script, just share what you know",
+              "Mention your services at the end: 'If you want me to do this for your business, DM me'",
+              "Save the replay and post it — it becomes permanent content",
+            ],
+            win: "Your first live authority moment — people now see you as the expert",
+            tools: ["Facebook Live"],
+            timeNeeded: "2 hours (including prep)",
+          },
+          {
+            day: 61,
+            title: "Affiliate Marketing Setup",
+            tasks: [
+              "Sign up for affiliate programs of tools you already use: Canva Pro, ManyChat, MailerLite",
+              "Add 'Tools I Use' page to your website with affiliate links",
+              "Mention affiliate tools naturally in your content: 'I use Canva Pro for this — link in bio'",
+              "Track: which affiliate link gets the most clicks",
+            ],
+            win: "Passive affiliate income stream started — money earned when people sign up through your link",
+            tools: ["Canva Affiliate Program", "ManyChat Affiliate", "Your website"],
+            timeNeeded: "2 hours",
+          },
+          {
+            day: 62,
+            title: "Second Digital Product",
+            tasks: [
+              "Launch your second digital product based on what sold best or what your community asks for",
+              "Options: Social Media Audit Template, Client Proposal Template Pack, AI Prompts for Food Businesses",
+              "Price slightly higher than your first: ₱499–₱999",
+              "Announce it to your email list first — reward early subscribers",
+            ],
+            win: "Second passive income product live — digital store is growing",
+            tools: ["Gumroad", "MailerLite", "Canva"],
+            timeNeeded: "4–5 hours",
+          },
+          {
+            day: 63,
+            title: "Empire Month 2 Target Check",
+            tasks: [
+              "Full income audit: retainer clients + product sales + affiliate + any high-ticket",
+              "Are you at ₱20,000+/month? If yes — plan to ₱50,000. If not — identify the gap.",
+              "Post a milestone on your personal page: honest update on your journey",
+              "Write your 90-day empire goal — specific number, specific plan",
+            ],
+            win: "Clear financial picture, honest public accountability, 90-day plan written",
+            tools: ["Google Sheets (income tracker)", "Facebook"],
+            timeNeeded: "3 hours",
+          },
+        ],
+      },
+    ],
+  },
+];
+
+// ─── COMPONENT ───────────────────────────────────────────────────────────────
+
+export default function EmpireRoadmap() {
+  const [activeStage, setActiveStage] = useState(0);
+  const [activeWeek, setActiveWeek] = useState(0);
+  const [activeDay, setActiveDay] = useState(null);
+  const [completedTasks, setCompletedTasks] = useState({});
+
+  const stage = STAGES[activeStage];
+  const week = stage.weeks[activeWeek];
+
+  const toggleTask = (dayIdx, taskIdx) => {
+    const key = `${activeStage}-${activeWeek}-${dayIdx}-${taskIdx}`;
+    setCompletedTasks(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const getDayProgress = (stageIdx, weekIdx, dayIdx, taskCount) => {
+    let done = 0;
+    for (let t = 0; t < taskCount; t++) {
+      if (completedTasks[`${stageIdx}-${weekIdx}-${dayIdx}-${t}`]) done++;
+    }
+    return taskCount > 0 ? Math.round((done / taskCount) * 100) : 0;
+  };
+
+  const totalTasks = STAGES.reduce((s, st) =>
+    s + st.weeks.reduce((ws, wk) =>
+      ws + wk.days.reduce((ds, d) => ds + d.tasks.length, 0), 0), 0);
+  const doneTasks = Object.values(completedTasks).filter(Boolean).length;
+  const overallProgress = Math.round((doneTasks / totalTasks) * 100);
+
+  return (
+    <div style={{ fontFamily: "'Inter', -apple-system, sans-serif", background: "#07070f", minHeight: "100vh", color: "#e2e8f0" }}>
+
+      {/* TOP HEADER */}
+      <div style={{ background: "linear-gradient(135deg, #07070f, #110d2a)", padding: "20px 18px 16px", borderBottom: "1px solid #ffffff0a" }}>
+        <div style={{ fontSize: 10, letterSpacing: 4, color: "#6366f1", textTransform: "uppercase", marginBottom: 6 }}>JV Digital</div>
+        <h1 style={{ fontSize: 20, fontWeight: 900, margin: 0, color: "#fff", letterSpacing: -0.5 }}>AI Automation Empire Roadmap</h1>
+        <p style={{ fontSize: 11, color: "#64748b", margin: "5px 0 12px", lineHeight: 1.5 }}>Daily execution guide — every task, every day, every stage</p>
+
+        {/* Overall Progress */}
+        <div style={{ background: "#ffffff08", borderRadius: 10, padding: "10px 14px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
+            <span style={{ fontSize: 11, color: "#94a3b8" }}>Overall Progress</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: "#6366f1" }}>{doneTasks} / {totalTasks} tasks</span>
+          </div>
+          <div style={{ height: 6, background: "#ffffff0f", borderRadius: 3, overflow: "hidden" }}>
+            <div style={{ height: "100%", width: `${overallProgress}%`, background: "linear-gradient(90deg, #6366f1, #f59e0b)", borderRadius: 3, transition: "width 0.4s" }} />
+          </div>
+          <div style={{ fontSize: 10, color: "#475569", marginTop: 5, textAlign: "right" }}>{overallProgress}% complete</div>
+        </div>
+      </div>
+
+      {/* STAGE TABS */}
+      <div style={{ display: "flex", overflowX: "auto", background: "#0d0b18", borderBottom: "1px solid #ffffff08" }}>
+        {STAGES.map((s, i) => (
+          <button key={i} onClick={() => { setActiveStage(i); setActiveWeek(0); setActiveDay(null); }}
+            style={{
+              flex: "0 0 auto", padding: "12px 16px", background: "none", border: "none",
+              borderBottom: activeStage === i ? `3px solid ${s.color}` : "3px solid transparent",
+              color: activeStage === i ? s.color : "#475569",
+              cursor: "pointer", fontSize: 10, fontWeight: 800, letterSpacing: 1,
+              textTransform: "uppercase", whiteSpace: "nowrap",
+            }}>
+            {i + 1}. {s.title}
+          </button>
+        ))}
+      </div>
+
+      {/* STAGE HEADER */}
+      <div style={{ background: stage.bg, borderBottom: `1px solid ${stage.border}`, padding: "16px 18px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8 }}>
+          <div>
+            <div style={{ fontSize: 10, color: stage.accent, letterSpacing: 2, textTransform: "uppercase", marginBottom: 4 }}>
+              Stage {stage.id} · {stage.duration}
+            </div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: "#fff" }}>{stage.title}</div>
+            <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 2 }}>{stage.subtitle}</div>
+          </div>
+          <div style={{ background: `${stage.color}20`, border: `1px solid ${stage.color}40`, borderRadius: 8, padding: "6px 12px", textAlign: "center" }}>
+            <div style={{ fontSize: 9, color: stage.accent, letterSpacing: 1 }}>TARGET</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: stage.color }}>{stage.income}</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 10, fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "8px 12px", background: "#ffffff06", borderRadius: 8, borderLeft: `3px solid ${stage.color}` }}>
+          {stage.goal}
+        </div>
+      </div>
+
+      {/* WEEK SELECTOR */}
+      <div style={{ display: "flex", overflowX: "auto", background: "#0a0814", borderBottom: "1px solid #ffffff08", padding: "0 8px" }}>
+        {stage.weeks.map((w, i) => (
+          <button key={i} onClick={() => { setActiveWeek(i); setActiveDay(null); }}
+            style={{
+              flex: "0 0 auto", padding: "10px 14px", background: "none", border: "none",
+              borderBottom: activeWeek === i ? `2px solid ${stage.color}` : "2px solid transparent",
+              color: activeWeek === i ? stage.color : "#475569",
+              cursor: "pointer", fontSize: 11, fontWeight: 700, whiteSpace: "nowrap",
+            }}>
+            Week {w.week}: {w.title}
+          </button>
+        ))}
+      </div>
+
+      {/* WEEK INFO */}
+      <div style={{ padding: "12px 18px", background: "#0a0814", borderBottom: "1px solid #ffffff06" }}>
+        <div style={{ fontSize: 12, color: "#94a3b8" }}>
+          <span style={{ color: stage.accent, fontWeight: 700 }}>Focus: </span>{week.focus}
+        </div>
+      </div>
+
+      {/* DAY CARDS */}
+      <div style={{ padding: "14px 16px 100px" }}>
+        {week.days.map((day, dayIdx) => {
+          const prog = getDayProgress(activeStage, activeWeek, dayIdx, day.tasks.length);
+          const isOpen = activeDay === dayIdx;
+
+          return (
+            <div key={dayIdx} style={{
+              background: isOpen ? "#111020" : "#0d0b18",
+              border: `1px solid ${isOpen ? stage.color + "40" : "#ffffff0a"}`,
+              borderRadius: 14,
+              marginBottom: 10,
+              overflow: "hidden",
+              transition: "all 0.2s",
+            }}>
+              {/* Day Header */}
+              <div
+                onClick={() => setActiveDay(isOpen ? null : dayIdx)}
+                style={{ padding: "14px 16px", cursor: "pointer", display: "flex", alignItems: "center", gap: 12 }}
+              >
+                {/* Progress Ring */}
+                <div style={{
+                  width: 40, height: 40, borderRadius: "50%", flexShrink: 0,
+                  background: prog === 100 ? stage.color : `conic-gradient(${stage.color} ${prog * 3.6}deg, #ffffff10 0deg)`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  position: "relative",
+                }}>
+                  <div style={{
+                    width: 30, height: 30, borderRadius: "50%", background: "#0d0b18",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    fontSize: prog === 100 ? 14 : 10, fontWeight: 800,
+                    color: prog === 100 ? stage.color : "#64748b",
+                  }}>
+                    {prog === 100 ? "✓" : `D${day.day}`}
+                  </div>
+                </div>
+
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: prog === 100 ? stage.color : "#e2e8f0", lineHeight: 1.3 }}>
+                    {day.title}
+                  </div>
+                  <div style={{ display: "flex", gap: 8, marginTop: 4, flexWrap: "wrap" }}>
+                    <span style={{ fontSize: 10, color: "#475569" }}>⏱ {day.timeNeeded}</span>
+                    <span style={{ fontSize: 10, color: prog > 0 ? stage.accent : "#475569" }}>
+                      {day.tasks.filter((_, ti) => completedTasks[`${activeStage}-${activeWeek}-${dayIdx}-${ti}`]).length}/{day.tasks.length} done
+                    </span>
+                  </div>
+                </div>
+
+                <div style={{ fontSize: 14, color: "#475569", transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>▾</div>
+              </div>
+
+              {/* Day Detail */}
+              {isOpen && (
+                <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${stage.border}` }}>
+
+                  {/* Win of the Day */}
+                  <div style={{ margin: "12px 0 14px", padding: "10px 14px", background: `${stage.color}10`, border: `1px solid ${stage.color}25`, borderRadius: 10 }}>
+                    <div style={{ fontSize: 10, color: stage.color, fontWeight: 700, letterSpacing: 1, marginBottom: 4 }}>🏆 WIN OF THE DAY</div>
+                    <div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.6 }}>{day.win}</div>
+                  </div>
+
+                  {/* Tasks */}
+                  <div style={{ fontSize: 10, color: "#475569", fontWeight: 700, letterSpacing: 1, marginBottom: 8, textTransform: "uppercase" }}>Today's Tasks</div>
+                  {day.tasks.map((task, ti) => {
+                    const key = `${activeStage}-${activeWeek}-${dayIdx}-${ti}`;
+                    const done = !!completedTasks[key];
+                    return (
+                      <div key={ti}
+                        onClick={() => toggleTask(dayIdx, ti)}
+                        style={{
+                          display: "flex", gap: 10, alignItems: "flex-start",
+                          padding: "10px 12px", borderRadius: 10, marginBottom: 6,
+                          background: done ? `${stage.color}10` : "#ffffff05",
+                          border: `1px solid ${done ? stage.color + "30" : "#ffffff08"}`,
+                          cursor: "pointer", transition: "all 0.2s",
+                        }}>
+                        <div style={{
+                          width: 20, height: 20, borderRadius: 6, flexShrink: 0,
+                          background: done ? stage.color : "transparent",
+                          border: `2px solid ${done ? stage.color : "#334155"}`,
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          marginTop: 1,
+                        }}>
+                          {done && <span style={{ fontSize: 10, color: "#fff", fontWeight: 900 }}>✓</span>}
+                        </div>
+                        <div style={{ fontSize: 12, color: done ? "#64748b" : "#cbd5e1", lineHeight: 1.6, textDecoration: done ? "line-through" : "none" }}>
+                          {task}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {/* Tools */}
+                  <div style={{ marginTop: 14, padding: "10px 12px", background: "#ffffff05", borderRadius: 10 }}>
+                    <div style={{ fontSize: 10, color: "#475569", fontWeight: 700, letterSpacing: 1, marginBottom: 6 }}>🛠 TOOLS NEEDED TODAY</div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      {day.tools.map((tool, ti) => (
+                        <span key={ti} style={{
+                          padding: "3px 10px", borderRadius: 8,
+                          background: "#ffffff08", border: "1px solid #ffffff10",
+                          fontSize: 11, color: "#94a3b8",
+                        }}>{tool}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Progress bar */}
+                  {prog > 0 && (
+                    <div style={{ marginTop: 12 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                        <span style={{ fontSize: 10, color: "#475569" }}>Day Progress</span>
+                        <span style={{ fontSize: 10, color: stage.accent, fontWeight: 700 }}>{prog}%</span>
+                      </div>
+                      <div style={{ height: 4, background: "#ffffff0a", borderRadius: 2, overflow: "hidden" }}>
+                        <div style={{ height: "100%", width: `${prog}%`, background: stage.color, borderRadius: 2, transition: "width 0.3s" }} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* BOTTOM NAV */}
+      <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, background: "#0d0b18", borderTop: "1px solid #ffffff0a", padding: "10px 16px", display: "flex", gap: 10 }}>
+        <button
+          onClick={() => {
+            if (activeWeek > 0) { setActiveWeek(activeWeek - 1); setActiveDay(null); }
+            else if (activeStage > 0) { setActiveStage(activeStage - 1); setActiveWeek(STAGES[activeStage - 1].weeks.length - 1); setActiveDay(null); }
+          }}
+          style={{ flex: 1, padding: "12px", background: "#1e293b", border: "1px solid #334155", borderRadius: 10, color: "#94a3b8", cursor: "pointer", fontSize: 13, fontWeight: 700 }}
+        >← Prev Week</button>
+        <button
+          onClick={() => {
+            if (activeWeek < stage.weeks.length - 1) { setActiveWeek(activeWeek + 1); setActiveDay(null); }
+            else if (activeStage < STAGES.length - 1) { setActiveStage(activeStage + 1); setActiveWeek(0); setActiveDay(null); }
+          }}
+          style={{ flex: 1, padding: "12px", background: stage.color, border: "none", borderRadius: 10, color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 700 }}
+        >Next Week →</button>
+      </div>
+    </div>
+  );
+}
